@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard Escolar</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+/* ===================== GLOBAL ===================== */
+body {
+  margin: 0;
+  font-family: "Inter", Arial, sans-serif;
+  background: #f5f7fb;
+  color: #111827;
+}
+
+/* ===================== HEADER ===================== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: white;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+header h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+button {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+/* ===================== LAYOUT ===================== */
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ===================== CARD ===================== */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+/* ===================== FORM LOCK ===================== */
+.locked {
+  opacity: 0.4;
+  pointer-events: none;
+  filter: blur(1px);
+}
+
+/* ===================== INPUTS ===================== */
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  outline: none;
+}
+
+input:focus {
+  border-color: #3b82f6;
+}
+
+/* ===================== CARDS ALUNOS ===================== */
+.aluno-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px;
+  margin-top: 10px;
+  border-radius: 12px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  transition: 0.2s;
+}
+
+.aluno-card:hover {
+  transform: scale(1.01);
+  background: #f3f4f6;
+}
+
+.aluno-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.aluno-info strong {
+  font-size: 15px;
+}
+
+.aluno-info small {
+  color: #6b7280;
+}
+
+/* ===================== ACTION BUTTONS ===================== */
+.aluno-actions button {
+  margin-left: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  border: none;
+  cursor: pointer;
+}
+
+.edit {
+  background: #3b82f6;
+  color: white;
+}
+
+.delete {
+  background: #ef4444;
+  color: white;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+  <h3>📊 Dashboard Escolar</h3>
+  <button id="loginBtn">Login Admin</button>
+</header>
+
+<div class="container">
+
+  <!-- GRÁFICO -->
+  <div class="card">
+    <h3>🏆 Ranking de Desempenho</h3>
+    <canvas id="grafico"></canvas>
+  </div>
+
+  <!-- LISTA -->
+  <div class="card">
+    <h3>👥 Alunos</h3>
+    <div id="listaAlunos"></div>
+  </div>
+
+  <!-- FORM -->
+  <div class="card locked" id="formCard">
+    <h3>➕ Cadastro de Aluno</h3>
+
+    <input id="nome" placeholder="Nome">
+    <input id="turma" placeholder="Turma">
+    <input id="tempo" placeholder="Tempo (min)">
+
+    <select id="avatar">
+      <option value="👦">👦</option>
+      <option value="👧">👧</option>
+      <option value="🧑‍💻">🧑‍💻</option>
+      <option value="🚀">🚀</option>
+    </select>
+
+    <button id="salvar">Salvar</button>
+  </div>
+
+</div>
+
+<script type="module" src="grafico.js"></script>
+</body>
+</html>
